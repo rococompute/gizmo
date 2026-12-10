@@ -1,0 +1,16 @@
+#!/bin/sh
+# Create gizmo's thread if it doesn't exist, then start it.
+set -eu
+here=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+agora=${AGORA:-$here/../agora/agora}
+id=${GIZMO_ID:-gizmo}
+[ -x "$agora" ] || { echo "start: no agora at $agora; set AGORA=/path/to/agora/agora" >&2; exit 2; }
+cd "$(dirname -- "$agora")"
+if ! "$agora" thread plan "$id" >/dev/null 2>&1; then
+  set -- --pi-provider "${KYKEON_PI_PROVIDER:-chatgpt}"
+  if [ -n "${KYKEON_PI_MODEL:-}" ]; then set -- "$@" --pi-model "$KYKEON_PI_MODEL"; fi
+  "$agora" thread new --id "$id" --agent pi --workspace "$here" --orchestrator \
+    --browser --self-merge off "$@" >/dev/null
+fi
+"$agora" thread start "$id"
+echo "started $id; attach with: $agora thread attach $id"
