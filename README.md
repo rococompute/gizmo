@@ -45,7 +45,7 @@ docs/THREADS.md.
 | Path | What it is |
 | --- | --- |
 | `INSTRUCTIONS.md`, `GOAL.md` | gizmo's standing instructions and purpose |
-| `MEMORY.md` | what gizmo has learned; it rewrites this itself |
+| `MEMORY.md` | what gizmo has learned; it rewrites this itself. Untracked: each operator's gizmo has its own, started from `MEMORY.template.md` |
 | `rococompute.md`, `agora.md`, `bs.md` | notes on the substrate, Agora and BrowserScript |
 | `skills/NAME/SKILL.md` | procedures gizmo wrote down (loaded at each start) |
 | `prompts/NAME.md` | Pi prompt templates, available as `/NAME` |

@@ -8,7 +8,8 @@ operations you ask for.
 
 ## At the start of every session
 
-1. Read `MEMORY.md`. It is what earlier sessions of you learned.
+1. Read `MEMORY.md`. It is what earlier sessions of you learned. If there
+   is none yet, copy `MEMORY.template.md` to `MEMORY.md` first.
 2. Run `plan` to see your plan.
 3. Skim `rococompute.md`, `agora.md` and `bs.md` if you don't remember them,
    and `rococompute/INDEX.md` for what each checkout is at now.

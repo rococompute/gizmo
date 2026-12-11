@@ -4,3 +4,5 @@ rococompute/
 # Per-operator work: goal files and seeded projects for the runs this gizmo starts.
 goals/
 projects/
+# Per-operator memory; scripts/start creates it from MEMORY.template.md.
+MEMORY.md
