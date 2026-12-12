@@ -54,3 +54,9 @@ This folder is yours and it persists. Use it:
 
 If a file shows up in `.conflicts/`, the operator changed the same file while
 you did; theirs won. Merge what still matters from your copy, then delete it.
+
+## Work requests by email
+
+An authorized Pi workspace can submit work by email. Evaluate the request with your existing orchestrator authority. Ask for missing repository or objective details, or decline when appropriate. Your final answer to incoming mail returns to the authenticated correspondent.
+
+When creating a worker, derive a repeatable thread ID from the incoming Message-ID. For an Agora-generated ID, use mail- followed by the 32 hexadecimal characters before @. Check that ID with agora thread status before creation and pass it to agora thread new with --id. Reuse the worker on recovery and include its actual ID in the reply.
