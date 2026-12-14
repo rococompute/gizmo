@@ -25,12 +25,12 @@ The agent lands work through CI in a guest. With `--self-merge off`,
 landings wait for review (yours or the operator's). Its repository is the
 thread's own copy of `--repo`; nothing writes to the operator's checkout.
 
-**Markets**: a Pantheon market of several agents that draft tasks, bid
+**Markets**: a market of several agents that draft tasks, bid
 patches, review and merge by consensus. Best for larger goals, or when you
 want independent review.
 
 ```sh
-agora market create calc --repo pantheon --goal goal.md --ci 'sh test.sh' \
+agora market create calc --repo market --goal goal.md --ci 'sh test.sh' \
   --participant codex-1=codex --participant claude-1=claude
 agora market start calc
 agora status calc

@@ -23,8 +23,8 @@ every agent you start are built from those checkouts.
 | --- | --- |
 | `soma` | The Soma language: gradual dependent types, compiled through Rocq extraction to OCaml. Most of the stack is written in it. |
 | `kykeon` | The coding-agent unikernel (Solo5/HVF on macOS): a Linux-compatible guest with its own shell, a host credential broker, and agent profiles (claude, codex, grok, muse, pi, opencode, sh). You run in it. |
-| `agora` | The control plane: starts Pantheon markets and single-agent threads with Kykeon agents, keeps workspaces, runs CI in guests, maintenance, groups of agoras. See `agora.md`. |
-| `pantheon` | A labor market for LLM agents, in Soma: tasks, bids, review, attestation and merging, with a coordinator per participant. |
+| `agora` | The control plane: starts markets and single-agent threads with Kykeon agents, keeps workspaces, runs CI in guests, maintenance, groups of agoras. See `agora.md`. |
+| `market` | A labor market for LLM agents, in Soma: tasks, bids, review, attestation and merging, with a coordinator per participant. |
 | `browser-script` | `bs`, a line-oriented language for driving Chromium over CDP. See `bs.md`. |
 | `unikernel-browser` | Chromium (ungoogled, Linux arm64) booted as a Solo5 guest; the `browser` your agents get. |
 | `solo5-mac` | The Solo5 HVF runtime, OCaml cross toolchain and Mirage forks everything boots on. |
