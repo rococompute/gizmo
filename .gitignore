@@ -6,3 +6,4 @@ goals/
 projects/
 # Per-operator memory; scripts/start creates it from MEMORY.template.md.
 MEMORY.md
+.gremlin-sessions/

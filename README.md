@@ -1,11 +1,11 @@
 # gizmo
 
-Gizmo is the operator's orchestrator for rococompute: a Pi agent in a
+Gizmo is the operator's orchestrator for rococompute: a Gremlin agent in a
 Kykeon unikernel that you chat with, and that can create and run Agora
 threads and markets, each with Kykeon agents of its own.
 
 This folder is gizmo's home. The guest sees it as `/home/agent/work`, its
-working directory and Pi's home. Agora keeps it: the files come in when the
+working directory. Agora keeps it: the files come in when the
 VM boots and go back at every `save` and when the VM exits. Stopping gizmo,
 restarting its VM, or closing it in C12's sidebar (teardown) never deletes
 this folder. It is how gizmo remembers and improves itself between sessions.
@@ -16,37 +16,26 @@ this folder. It is how gizmo remembers and improves itself between sessions.
 scripts/start          # create the thread if needed, then start it
 ```
 
-C12 opens Gizmo’s writable Pi terminal. Type the first message to begin.
-Agora uses the goal supplied at creation (by default `GOAL.md`) as Pi’s system
-prompt and appends `INSTRUCTIONS.md`. You can also attach from a terminal
-with `agora thread attach gizmo`.
-`agora thread stop gizmo` asks Pi to exit so the guest saves this folder
-first. `agora thread teardown gizmo` (or closing it in C12) removes the
-thread's runtime and frees the orchestrator lease, and the folder stays. Run
-`scripts/start` again to bring gizmo back with everything it kept.
+C12 opens Gizmo's chat panel. The watch and CLI use the same RPC conversation.
+The initial system prompt comes from the goal, with instructions and memory
+from the kept workspace. Use `agora thread rpc gizmo` for JSONL access.
+New workspaces default to Gremlin. Set `GIZMO_AGENT=pi` at creation to use Pi.
+Set `AGORA_HOME` to select the registry and `AGORA` to select its executable.
 
-Environment: `AGORA` (default `../agora/agora`), `GIZMO_ID` (`gizmo`),
-`KYKEON_PI_PROVIDER` (`chatgpt`, the host's Codex login through Kykeon's
-broker) and `KYKEON_PI_MODEL`.
-
-When running the Gizmo feature checkouts alongside the main repositories,
-start from the rococompute directory with:
+To switch an existing idle Gizmo in place, run the following against its registry.
 
 ```sh
-AGORA="$PWD/.agora-gizmo/agora" AGORA_HOME="$PWD/agora/.agora" \
-KYKEON_DIR="$PWD/.kykeon-gizmo" KYKEON_BROKER_HOME="$PWD/kykeon/build" \
-KYKEON_JJ=0 gizmo/scripts/start
+agora thread stop gizmo
+agora thread set gizmo --agent gremlin
+agora thread start gizmo --rpc
 ```
 
-## Custom chat clients
-
-For a frontend that speaks Pi JSONL, start a stopped Gizmo using
-`scripts/start --rpc` with the same environment as above. Connect with
-`"$AGORA" thread rpc gizmo` using the same `AGORA_HOME`. C12 discovers the running RPC session in its Agora sidebar and opens a Gizmo chat
-panel with the transcript, message composer, and Stop button. Reopening the
-panel fetches the session history. An ordinary start opens the interactive terminal. Each VM runs one interface; changing it
-requires a stop and start. See the Gizmo chat relay section in Agora’s
-`docs/THREADS.md` for commands and reconnection behavior.
+This keeps the thread identity, host reservation, workspace and mailbox.
+Gremlin imports public messages from the latest saved Pi branch on first use
+and uses its recent turns as context. All Pi session files remain in
+`sessions/`. Gremlin stores subsequent turns in `.gremlin-sessions/` on the
+host. To resume the saved Pi session, stop Gizmo, set its agent to `pi`, and
+start it with `--rpc` again.
 
 ## What gizmo can do
 
