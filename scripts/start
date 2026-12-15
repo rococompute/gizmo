@@ -6,13 +6,23 @@ agora=${AGORA:-$here/../agora/agora}
 id=${GIZMO_ID:-gizmo}
 # Memory is per operator and untracked; a new gizmo starts from the template.
 [ -e "$here/MEMORY.md" ] || cp "$here/MEMORY.template.md" "$here/MEMORY.md"
+mode=${1:-}
+case "$#:$mode" in 0:|1:--rpc) ;; *) echo "usage: scripts/start [--rpc]" >&2; exit 2 ;; esac
+if [ "$mode" = --rpc ] && [ "$id" != gizmo ]; then
+  echo "RPC requires the gizmo orchestrator" >&2; exit 2
+fi
 [ -x "$agora" ] || { echo "start: no agora at $agora; set AGORA=/path/to/agora/agora" >&2; exit 2; }
 cd "$(dirname -- "$agora")"
-if ! "$agora" thread plan "$id" >/dev/null 2>&1; then
+if ! "$agora" thread pending "$id" --json >/dev/null 2>&1; then
   set -- --pi-provider "${KYKEON_PI_PROVIDER:-chatgpt}"
   if [ -n "${KYKEON_PI_MODEL:-}" ]; then set -- "$@" --pi-model "$KYKEON_PI_MODEL"; fi
   "$agora" thread new --id "$id" --agent pi --workspace "$here" --orchestrator \
     --browser --self-merge off "$@" >/dev/null
+fi
+if [ "$mode" = --rpc ]; then
+  "$agora" thread start "$id" --rpc
+  echo "started $id; connect with: $agora thread rpc $id"
+  exit 0
 fi
 "$agora" thread start "$id"
 echo "started $id; attach with: $agora thread attach $id"
