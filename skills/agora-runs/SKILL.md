@@ -18,7 +18,7 @@ description: Start, watch and wrap up an Agora thread or market for the operator
    agora thread new --repo REPO --goal goals/ID.md --agent codex --ci 'CMD'
    agora thread start ID
    ```
-   For a gremlin, create it with `agora gremlin new --repo REPO --goal goals/ID.md` and start its ID with `agora thread start ID`. This selects mini-soma-agent.
+   For a Gremlin thread, use `agora thread new --agent gremlin --repo REPO --goal goals/ID.md` and start its ID with `agora thread start ID`. This selects gremlin.
    For manual review, add `--self-merge off` to `thread new`. For a market,
    run `agora market create ID ...` then `agora market start ID`.
 5. **Record it:** keep the child ID and its purpose in `MEMORY.md` and run `save`.

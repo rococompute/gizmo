@@ -21,7 +21,7 @@ agora thread stop ID         # keep it; start resumes
 agora thread teardown ID     # delete it and its runtime (nothing archived)
 ```
 
-A **gremlin** runs a thread with `mini-soma-agent`. Create one with `agora gremlin new --repo REPO --goal goal.md`, then use the usual thread commands with its ID.
+A **Gremlin thread** runs the Gremlin coding agent. Create one with `agora thread new --agent gremlin --repo REPO --goal goal.md`, then use the usual thread commands with its ID.
 
 CI-passing landings merge automatically by default. With `--self-merge off`,
 landings wait for review (yours or the operator's). Its repository is the
@@ -45,7 +45,7 @@ agora market teardown calc
   online; four or more use BFT quorum.
 - Persistent-agent providers: claude, codex, grok, muse. With
   `--disposable-agents` (a fresh VM per request) also pi, opencode,
-  mini-soma-agent and sh.
+  gremlin and sh.
 - A market finishes when every leader finds nothing left to do.
   `--durable` keeps it standing until stopped.
 
