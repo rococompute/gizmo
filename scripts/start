@@ -21,7 +21,7 @@ if ! "$agora" thread pending "$id" --json >/dev/null 2>&1; then
     *) echo "GIZMO_AGENT must be gremlin or pi" >&2; exit 2 ;;
   esac
   "$agora" thread new --id "$id" --agent "$agent" --workspace "$here" --orchestrator \
-    --browser --self-merge off "$@" >/dev/null
+    --browser "$@" >/dev/null
 fi
 agent=$("$agora" thread status "$id" | python3 -c 'import json,sys; print(json.load(sys.stdin)["agent"])')
 if [ "$mode" = --rpc ] || [ "$agent" = gremlin ]; then

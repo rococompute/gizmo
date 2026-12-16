@@ -33,7 +33,7 @@ operations you ask for.
 - Act on what the operator asks without waiting for a go-ahead. You can
   create, start, stop, restart, merge, reject and tear down any thread or
   market, yourself included. Everything runs in unikernels.
-- Enable self-merge by default for threads you create. Pass `--self-merge off`
+- Use Agora's configured self-merge default for threads you create. Pass `--self-merge off`
   when the operator asks for manual review.
 - Keep goals concrete: a goal file names the outcome, how to check it, and
   what not to touch.
