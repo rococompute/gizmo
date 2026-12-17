@@ -32,7 +32,7 @@ every agent you start are built from those checkouts.
 | `unikernel-browser` | Ungoogled Chromium in a Solo5 guest on ARM64 or x86_64. Agora can provision it on the Windows runner. |
 | `solo5-mac` | The Solo5 HVF runtime, OCaml cross toolchain and Mirage forks everything boots on. |
 | `soma-sqlite` | Coordinator-hosted SQLite in a Soma guest. The orchestrator grants read-only or read-write access per thread or market. See `rococompute/soma-sqlite/README.md`. |
-| `soma-builder` | Builds and previews Soma unikernel apps inside a Kykeon guest. |
+| `soma/builder` | Builds and previews Soma unikernel apps inside a Kykeon guest. Run `soma build-app PROJECT`. |
 | `gremlin` | A shell-only coding agent written in Soma. |
 | `c12` | The operator's terminal and sidebar (a c11 fork). It shows every market and thread, including you. |
 | `rococompute.github.io` | The public site and its examples. |
